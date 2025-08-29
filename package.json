@@ -1,0 +1,22 @@
+{
+  "name": "info-contract-subgraph",
+  "version": "0.1.0",
+  "description": "The Graph subgraph for InfoContract",
+  "repository": "https://github.com/your-username/info-contract-subgraph",
+  "license": "MIT",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "graph deploy --studio info-contract-subgraph",
+    "create-local": "graph create --node http://localhost:8020/ info-contract-subgraph",
+    "remove-local": "graph remove --node http://localhost:8020/ info-contract-subgraph",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 info-contract-subgraph"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "0.56.0",
+    "@graphprotocol/graph-ts": "0.30.0"
+  },
+  "devDependencies": {
+    "matchstick-as": "0.5.0"
+  }
+}

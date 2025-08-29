@@ -1,0 +1,17 @@
+type Instructor @entity(immutable: true) {
+  id: ID!
+  instructorId: BigInt!
+  name: String!
+  age: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type _Schema_
+  @fulltext(
+    name: "instructorSearch"
+    language: en
+    algorithm: rank
+    include: [{ entity: "Instructor", fields: [{ name: "name" }] }]
+  )

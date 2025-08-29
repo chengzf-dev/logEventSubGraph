@@ -1,0 +1,28 @@
+specVersion: 0.0.5
+description: InfoContract Subgraph
+repository: https://github.com/your-username/info-contract-subgraph
+schema:
+  file: ./schema.graphql
+features:
+  - fullTextSearch
+dataSources:
+  - kind: ethereum/contract
+    name: InfoContract
+    network: sepolia
+    source:
+      address: "0x5d66ac89CB632c4354bd205545c71f9DEfFB4384"
+      abi: InfoContract
+      startBlock: 9069955
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      file: ./src/mapping.ts
+      entities:
+        - Instructor
+      abis:
+        - name: InfoContract
+          file: ./abis/InfoContract.json
+      eventHandlers:
+        - event: InstructorCreated(indexed uint256,string,indexed uint256)
+          handler: handleInstructorCreated
